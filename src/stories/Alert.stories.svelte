@@ -1,6 +1,6 @@
 <script lang="ts" module>
 import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from '@lucide/svelte';
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { Alert } from '../lib/components';
 
 const { Story } = defineMeta({

@@ -1,6 +1,6 @@
 <script lang="ts" module>
 import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date';
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { Calendar } from '../lib/components';
 
 const { Story } = defineMeta({

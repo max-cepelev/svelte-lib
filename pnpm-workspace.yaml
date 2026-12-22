@@ -1,6 +1,6 @@
 allowBuilds:
   esbuild: false
-enableGlobalVirtualStore: false
+virtualStoreType: project
 minimumReleaseAgeExclude:
   - verkit@0.1.0
   - "@lucide/svelte@1.31.0 || 1.44.0"
@@ -14,7 +14,7 @@ minimumReleaseAgeExclude:
   - "@biomejs/cli-win32-arm64@2.5.13"
   - "@biomejs/cli-win32-x64@2.5.13"
   - bits-ui@2.19.2
-  - vite@8.3.0 || 8.3.7
+  - vite@8.3.0 || 8.3.7 || 8.4.5
   - "@chromatic-com/storybook@5.5.0"
   - "@vitest/browser-playwright@5.0.4"
   - "@vitest/browser@5.0.4"

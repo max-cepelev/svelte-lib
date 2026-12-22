@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { Input, Label } from '../lib/components';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories

@@ -121,8 +121,7 @@ $effect(() => {
 
   {#each visibleValues as selected (selected.value)}
     <span
-      class:truncate={visibleCount === 1}
-      class="chip"
+      class={['chip', { truncate: visibleCount === 1 }]}
       data-removable
       data-slot="select-value-chip"
     >

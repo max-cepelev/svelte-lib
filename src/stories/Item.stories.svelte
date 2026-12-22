@@ -1,6 +1,6 @@
 <script module lang="ts">
 import { BadgeCheckIcon, ChevronRightIcon } from '@lucide/svelte';
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { Button, Item } from '../lib/components';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories

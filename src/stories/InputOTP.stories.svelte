@@ -1,5 +1,5 @@
 <script module lang="ts">
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from 'bits-ui';
 import { InputOTP } from '../lib/components';
 

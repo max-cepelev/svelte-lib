@@ -21,28 +21,26 @@ let {
 const select = getSelectContext();
 </script>
 
-{#snippet multipleTrigger({ props }: TriggerChildProps)}
-  {@const { class: triggerClass, disabled, ...triggerProps } = props}
+{#snippet multipleTrigger({ props: { disabled, ...props } }: TriggerChildProps)}
   <div
-    {...triggerProps}
+    {...props}
     aria-disabled={disabled ? 'true' : undefined}
-    aria-expanded={triggerProps['aria-expanded'] === 'true'}
-    class={['trigger', triggerClass]}
+    aria-expanded={props['aria-expanded'] === 'true'}
+    class={['trigger', props.class]}
     role="combobox"
     tabindex={disabled ? undefined : 0}
   >
     {@render children?.()}
-    <span class="chevron" data-state={triggerProps['data-state']}>
+    <span class="chevron" data-state={props['data-state']}>
       <ChevronDownIcon size={16} />
     </span>
   </div>
 {/snippet}
 
 {#snippet singleTrigger({ props }: TriggerChildProps)}
-  {@const { class: triggerClass, type = 'button', ...triggerProps } = props}
-  <button {...triggerProps} class={['trigger', triggerClass]} {type}>
+  <button type="button" {...props} class={['trigger', props.class]}>
     {@render children?.()}
-    <span class="chevron" data-state={triggerProps['data-state']}>
+    <span class="chevron" data-state={props['data-state']}>
       <ChevronDownIcon size={16} />
     </span>
   </button>
@@ -67,7 +65,7 @@ const select = getSelectContext();
     gap: var(--spacing-2);
     border-radius: var(--radius-medium);
     border: 1px solid var(--colors-border);
-    background-color: transparent;
+    background-color: var(--colors-background-paper);
     padding-left: var(--spacing-3);
     padding-right: var(--spacing-3);
     padding-top: var(--spacing-2);

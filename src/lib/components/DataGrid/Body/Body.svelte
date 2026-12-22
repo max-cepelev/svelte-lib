@@ -38,8 +38,14 @@ const isStateVisible = $derived(isError || isLoading || isEmpty);
 {:else}
   <tbody class="container">
     {#each rows as row, index (`${row[keyId]}`)}
-      {@const rowId = String(row[keyId])}
-      <Row {row} {rowId} {rowHeight} {columns} {onRowClick} rowIndex={index} />
+      <Row
+        {row}
+        rowId={String(row[keyId])}
+        {rowHeight}
+        {columns}
+        {onRowClick}
+        rowIndex={index}
+      />
     {/each}
   </tbody>
 {/if}

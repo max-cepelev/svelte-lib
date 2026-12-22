@@ -8,7 +8,7 @@ import {
   ItalicIcon,
   UnderlineIcon,
 } from '@lucide/svelte';
-import { defineMeta } from '@storybook/addon-svelte-csf';
+import { defineMeta } from '@storybook/sveltekit';
 import {
   ToggleGroup,
   type ToggleGroupOption,

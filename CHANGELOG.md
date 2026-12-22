@@ -1,5 +1,11 @@
 # @max-ts/svelte
 
+## 2.4.5
+
+### Patch Changes
+
+- Upgrade Storybook to v11 and update dependencies
+
 ## 2.4.4
 
 ### Patch Changes
