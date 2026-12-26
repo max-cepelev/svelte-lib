@@ -44,11 +44,18 @@ declared after `max-ts-svelte-components`.
 
 ## Theme contract
 
-`@max-ts/svelte/theme.css` includes light and dark palettes. Light is the default.
-Add `data-theme="dark"` to `<html>` to enable dark mode and remove it to return
-to light mode. Applications manage the theme selection. With the optional reset,
-the page background and text follow the palette. `NotificationContainer` follows
-the `<html>` theme by default and accepts an explicit `theme` prop.
+`@max-ts/svelte/theme.css` supports light, dark, and system (`prefers-color-scheme: dark`)
+themes. By default, `:root` uses the light palette and automatically switches to the
+dark palette when the OS prefers dark mode unless light mode is explicitly forced.
+
+- Enable dark mode explicitly by adding `.dark` or `data-theme="dark"` to `<html>` (or a DOM subtree).
+- Force light mode explicitly (overriding `prefers-color-scheme: dark` or a dark ancestor) by adding `.light` or `data-theme="light"`.
+- Return to system theme by removing `.light`, `.dark`, and `data-theme`.
+
+With the optional reset, the page background and text follow the active palette.
+`NotificationContainer` follows the `<html>` theme (`.dark`/`.light` and `data-theme`)
+and falls back to `'system'` when neither is set, or accepts an explicit `theme` prop
+(`ThemeMode`: `'light' | 'dark' | 'system'`).
 
 The theme preserves the original CSS custom property names, including `--colors-primary`, `--spacing-4` and `--fontSize-sm`. Override tokens globally or on a DOM subtree:
 
@@ -58,6 +65,7 @@ The theme preserves the original CSS custom property names, including `--colors-
   --radius-medium: 0.75rem;
 }
 
+.dark,
 [data-theme="dark"] {
   --colors-primary: oklch(0.8 0.11 260);
   --colors-foreground-primary: oklch(0.2 0.02 260);
@@ -87,7 +95,7 @@ For CSS variable completion in Svelte files, add this workspace setting:
 
 ```json
 {
-  "svelte.plugin.css.globals": "node_modules/@max-ts/svelte/dist/theme.css,src/app.css"
+  "svelte.plugin.css.globals": "node_modules/@max-ts/svelte/dist/src/theme.css,src/app.css"
 }
 ```
 

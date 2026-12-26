@@ -1,6 +1,8 @@
 @layer max-ts-svelte-reset, max-ts-svelte-components;
 
 :root {
+  color-scheme: light;
+
   --colors-primary: oklch(0.27 0 0);
   --colors-secondary: oklch(0.45 0.03 257);
   --colors-warning: oklch(0.8 0.16 86);
@@ -21,8 +23,8 @@
   --colors-background-overlay: rgb(15 23 42 / 0.5);
   --colors-foreground-primary: oklch(0.98 0.003 264);
   --colors-foreground-secondary: oklch(0.18 0.02 264);
-  --colors-foreground-error: var(--colors-foreground-primary);
-  --colors-foreground-tooltip: var(--colors-background-paper);
+  --colors-foreground-error: oklch(0.98 0.003 264);
+  --colors-foreground-tooltip: var(--colors-foreground-primary);
   --colors-foreground-overlay: var(--colors-background-paper);
   --colors-text-primary: oklch(0.21 0.03 265);
   --colors-text-secondary: oklch(0.37 0.03 260);
@@ -50,40 +52,15 @@
   --shadow-5:
     0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --elevation-1:
-    0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(
-      0,
-      0,
-      0,
-      0.12
-    );
+    0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.06);
   --elevation-2:
-    0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(
-      0,
-      0,
-      0,
-      0.12
-    );
+    0px 2px 6px 0px rgba(0, 0, 0, 0.1), 0px 1px 3px -1px rgba(0, 0, 0, 0.08);
   --elevation-3:
-    0px 3px 3px -2px rgba(0, 0, 0, 0.2), 0px 3px 4px 0px rgba(0, 0, 0, 0.14), 0px 1px 8px 0px rgba(
-      0,
-      0,
-      0,
-      0.12
-    );
+    0px 4px 10px 0px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
   --elevation-4:
-    0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(
-      0,
-      0,
-      0,
-      0.12
-    );
+    0px 6px 16px 0px rgba(0, 0, 0, 0.1), 0px 3px 6px -2px rgba(0, 0, 0, 0.06);
   --elevation-5:
-    0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(
-      0,
-      0,
-      0,
-      0.12
-    );
+    0px 10px 24px 0px rgba(0, 0, 0, 0.12), 0px 4px 8px -2px rgba(0, 0, 0, 0.08);
   --fontSize-xs: 0.75rem;
   --fontSize-sm: 0.875rem;
   --fontSize-base: 1rem;
@@ -107,34 +84,132 @@
   --radius-large: 1rem;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --colors-primary: oklch(0.92 0.004 265);
+    --colors-secondary: oklch(0.7 0.02 261);
+    --colors-warning: oklch(0.82 0.16 86);
+    --colors-error: oklch(0.64 0.21 25);
+    --colors-success: oklch(0.68 0.17 149);
+    --colors-border: oklch(0.36 0.01 265);
+    --colors-info: oklch(0.68 0.17 250);
+    --colors-background-primary: color-mix(
+      in oklch,
+      var(--colors-primary) 14%,
+      transparent
+    );
+    --colors-background-tooltip: oklch(0.92 0.004 265);
+    --colors-background-paper: oklch(0.15 0.01 265);
+    --colors-background-element: oklch(0.22 0.01 265);
+    --colors-background-elementHover: oklch(0.27 0.01 265);
+    --colors-background-sidebar: oklch(0.18 0.01 265);
+    --colors-background-overlay: rgb(0 0 0 / 0.65);
+    --colors-foreground-primary: oklch(0.21 0.03 265);
+    --colors-foreground-secondary: oklch(0.95 0.005 265);
+    --colors-foreground-error: oklch(0.98 0.003 264);
+    --colors-foreground-tooltip: var(--colors-foreground-primary);
+    --colors-foreground-overlay: oklch(0.95 0.005 265);
+    --colors-text-primary: oklch(0.95 0.005 265);
+    --colors-text-secondary: oklch(0.71 0.02 261);
+    --colors-text-disabled: oklch(0.5 0.02 264);
+    --colors-text-hint: oklch(0.55 0.02 261);
+    --elevation-1:
+      0px 1px 3px 0px rgba(0, 0, 0, 0.4), 0px 1px 2px -1px rgba(0, 0, 0, 0.3);
+    --elevation-2:
+      0px 2px 6px 0px rgba(0, 0, 0, 0.45), 0px 1px 3px -1px rgba(0, 0, 0, 0.35);
+    --elevation-3:
+      0px 4px 10px 0px rgba(0, 0, 0, 0.5), 0px 2px 4px -1px rgba(0, 0, 0, 0.35);
+    --elevation-4:
+      0px 6px 16px 0px rgba(0, 0, 0, 0.55), 0px 3px 6px -2px rgba(0, 0, 0, 0.4);
+    --elevation-5:
+      0px 10px 24px 0px rgba(0, 0, 0, 0.6), 0px 4px 8px -2px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --colors-primary: oklch(0.27 0 0);
+  --colors-secondary: oklch(0.45 0.03 257);
+  --colors-warning: oklch(0.8 0.16 86);
+  --colors-error: oklch(0.64 0.21 25);
+  --colors-success: oklch(0.63 0.17 149);
+  --colors-border: oklch(0.92 0 0);
+  --colors-info: oklch(0.6 0.19 250);
+  --colors-background-primary: color-mix(
+    in oklch,
+    var(--colors-primary) 10%,
+    transparent
+  );
+  --colors-background-tooltip: oklch(0.37 0 0);
+  --colors-background-paper: #ffffff;
+  --colors-background-element: oklch(0.97 0 265);
+  --colors-background-elementHover: oklch(0.96 0 0);
+  --colors-background-sidebar: oklch(0.9851 0 0);
+  --colors-background-overlay: rgb(15 23 42 / 0.5);
+  --colors-foreground-primary: oklch(0.98 0.003 264);
+  --colors-foreground-secondary: oklch(0.18 0.02 264);
+  --colors-foreground-error: oklch(0.98 0.003 264);
+  --colors-foreground-tooltip: var(--colors-foreground-primary);
+  --colors-foreground-overlay: var(--colors-background-paper);
+  --colors-text-primary: oklch(0.21 0.03 265);
+  --colors-text-secondary: oklch(0.37 0.03 260);
+  --colors-text-disabled: oklch(0.55 0.02 264);
+  --colors-text-hint: oklch(0.71 0.02 261);
+  --elevation-1:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --elevation-2:
+    0px 2px 6px 0px rgba(0, 0, 0, 0.1), 0px 1px 3px -1px rgba(0, 0, 0, 0.08);
+  --elevation-3:
+    0px 4px 10px 0px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --elevation-4:
+    0px 6px 16px 0px rgba(0, 0, 0, 0.1), 0px 3px 6px -2px rgba(0, 0, 0, 0.06);
+  --elevation-5:
+    0px 10px 24px 0px rgba(0, 0, 0, 0.12), 0px 4px 8px -2px rgba(0, 0, 0, 0.08);
+}
+
+.dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --colors-primary: oklch(0.91 0.012 260);
-  --colors-secondary: oklch(0.74 0.034 257);
-  --colors-warning: oklch(0.83 0.14 86);
-  --colors-error: oklch(0.72 0.17 25);
-  --colors-success: oklch(0.75 0.15 149);
-  --colors-border: oklch(0.51 0.023 260);
-  --colors-info: oklch(0.75 0.125 250);
+  --colors-primary: oklch(0.92 0.004 265);
+  --colors-secondary: oklch(0.7 0.02 261);
+  --colors-warning: oklch(0.82 0.16 86);
+  --colors-error: oklch(0.64 0.21 25);
+  --colors-success: oklch(0.68 0.17 149);
+  --colors-border: oklch(0.36 0.01 265);
+  --colors-info: oklch(0.68 0.17 250);
   --colors-background-primary: color-mix(
     in oklch,
     var(--colors-primary) 14%,
     transparent
   );
-  --colors-background-tooltip: oklch(0.37 0.021 260);
-  --colors-background-paper: oklch(0.205 0.014 260);
-  --colors-background-element: oklch(0.265 0.018 260);
-  --colors-background-elementHover: oklch(0.32 0.022 260);
-  --colors-background-sidebar: oklch(0.18 0.014 260);
+  --colors-background-tooltip: oklch(0.92 0.004 265);
+  --colors-background-paper: oklch(0.15 0.01 265);
+  --colors-background-element: oklch(0.22 0.01 265);
+  --colors-background-elementHover: oklch(0.27 0.01 265);
+  --colors-background-sidebar: oklch(0.18 0.01 265);
   --colors-background-overlay: rgb(0 0 0 / 0.65);
-  --colors-foreground-primary: oklch(0.19 0.015 260);
-  --colors-foreground-secondary: oklch(0.94 0.012 260);
-  --colors-foreground-error: oklch(0.18 0.027 25);
-  --colors-foreground-tooltip: oklch(0.97 0.006 260);
-  --colors-foreground-overlay: oklch(0.97 0.006 260);
-  --colors-text-primary: oklch(0.94 0.012 260);
-  --colors-text-secondary: oklch(0.78 0.023 260);
-  --colors-text-disabled: oklch(0.56 0.023 260);
-  --colors-text-hint: oklch(0.68 0.024 260);
+  --colors-foreground-primary: oklch(0.21 0.03 265);
+  --colors-foreground-secondary: oklch(0.95 0.005 265);
+  --colors-foreground-error: oklch(0.98 0.003 264);
+  --colors-foreground-tooltip: var(--colors-foreground-primary);
+  --colors-foreground-overlay: oklch(0.95 0.005 265);
+  --colors-text-primary: oklch(0.95 0.005 265);
+  --colors-text-secondary: oklch(0.71 0.02 261);
+  --colors-text-disabled: oklch(0.5 0.02 264);
+  --colors-text-hint: oklch(0.55 0.02 261);
+  --elevation-1:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.4), 0px 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --elevation-2:
+    0px 2px 6px 0px rgba(0, 0, 0, 0.45), 0px 1px 3px -1px rgba(0, 0, 0, 0.35);
+  --elevation-3:
+    0px 4px 10px 0px rgba(0, 0, 0, 0.5), 0px 2px 4px -1px rgba(0, 0, 0, 0.35);
+  --elevation-4:
+    0px 6px 16px 0px rgba(0, 0, 0, 0.55), 0px 3px 6px -2px rgba(0, 0, 0, 0.4);
+  --elevation-5:
+    0px 10px 24px 0px rgba(0, 0, 0, 0.6), 0px 4px 8px -2px rgba(0, 0, 0, 0.45);
 }

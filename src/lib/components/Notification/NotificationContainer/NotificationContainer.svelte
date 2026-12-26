@@ -6,8 +6,19 @@ import {
   TriangleAlertIcon,
 } from '@lucide/svelte';
 import { Toaster } from 'svelte-sonner';
+import type { ThemeMode } from '../../../theme';
 import { NOTIFICATION_POSITIONS } from '../constants';
 import type { NotificationContainerProps } from './types';
+
+function resolveDocumentTheme(root: HTMLElement): ThemeMode {
+  if (root.classList.contains('dark') || root.dataset.theme === 'dark') {
+    return 'dark';
+  }
+  if (root.classList.contains('light') || root.dataset.theme === 'light') {
+    return 'light';
+  }
+  return 'system';
+}
 
 let {
   position = 'bottomRight',
@@ -15,19 +26,19 @@ let {
   ...restProps
 }: NotificationContainerProps = $props();
 
-let documentTheme = $state<'light' | 'dark'>('light');
+let documentTheme = $state<ThemeMode>('system');
 
 $effect(() => {
   if (theme !== undefined) return;
 
   const root = document.documentElement;
   const updateTheme = () => {
-    documentTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    documentTheme = resolveDocumentTheme(root);
   };
 
   updateTheme();
   const observer = new MutationObserver(updateTheme);
-  observer.observe(root, { attributeFilter: ['data-theme'] });
+  observer.observe(root, { attributeFilter: ['class', 'data-theme'] });
   return () => observer.disconnect();
 });
 </script>

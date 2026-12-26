@@ -1,28 +1,28 @@
 {
   "name": "@max-ts/svelte",
-  "version": "2.4.5",
+  "version": "2.6.0",
   "type": "module",
   "description": "Svelte component library.",
   "author": "Tsepelev Maksim",
   "license": "MIT",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
     },
     "./package.json": "./package.json",
     "./theme": {
-      "types": "./dist/theme.d.ts",
-      "default": "./dist/theme.js"
+      "types": "./dist/types/theme.d.ts",
+      "default": "./dist/src/theme.js"
     },
     "./utils": {
-      "types": "./dist/utils.d.ts",
-      "default": "./dist/utils.js"
+      "types": "./dist/types/utils.d.ts",
+      "default": "./dist/src/utils.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./theme.css": "./dist/theme.css",
-    "./reset.css": "./dist/reset.css"
+    "./styles.css": "./dist/src/styles.css",
+    "./theme.css": "./dist/src/theme.css",
+    "./reset.css": "./dist/src/reset.css"
   },
   "sideEffects": [
     "**/*.css"
@@ -54,34 +54,34 @@
     "svelte": "^5.53.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@changesets/cli": "^3.2.0",
-    "@chromatic-com/storybook": "^5.6.1",
+    "@chromatic-com/storybook": "^5.6.2",
     "@internationalized/date": "^3.12.4",
-    "@storybook/addon-a11y": "^11.0.7",
-    "@storybook/addon-docs": "^11.0.7",
-    "@storybook/addon-vitest": "^11.0.7",
-    "@storybook/sveltekit": "^11.0.7",
-    "@sveltejs/package": "^3.0.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/sveltekit": "^11.1.0",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.12",
-    "@typescript/native": "npm:typescript@7",
     "@vitest/browser-playwright": "5.1.2",
     "bumpp": "^12.3.0",
-    "storybook": "^11.0.7",
+    "storybook": "^11.1.0",
     "svelte": "^5.63.0",
-    "svelte-check": "^4.8.1",
-    "typescript": "~6",
-    "vite": "^8.4.5",
+    "svelte-check": "^4.8.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "5.1.2",
     "vitest-browser-svelte": "^3.1.0"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.1",
-    "@lucide/svelte": "^1.94.0",
+    "@lucide/svelte": "^1.96.0",
     "bits-ui": "^2.24.3",
     "svelte-sonner": "^1.2.3"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }

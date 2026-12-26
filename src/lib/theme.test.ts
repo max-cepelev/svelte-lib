@@ -95,4 +95,28 @@ describe('theme', () => {
 		expect(theme.spacing[4]).toBe('var(--spacing-4)');
 		expect(theme.elevation[6]).toBe('var(--elevation-5)');
 	});
+
+	it('registers light, dark, and prefers-color-scheme rules', () => {
+		const themeCss = readFileSync(
+			fileURLToPath(new URL('./theme.css', import.meta.url)),
+			'utf8',
+		);
+
+		expect(themeCss).toContain(':root {\n  color-scheme: light;');
+		expect(themeCss).toMatch(
+			/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\.light\):not\(\[data-theme="light"\]\)\s*\{\s*color-scheme: dark;/,
+		);
+		expect(themeCss).toMatch(
+			/\.light,\s*\[data-theme="light"\]\s*\{\s*color-scheme: light;/,
+		);
+		expect(themeCss).toMatch(
+			/\.dark,\s*\[data-theme="dark"\]\s*\{\s*color-scheme: dark;/,
+		);
+		expect(themeCss).toContain(
+			'--colors-background-paper: oklch(0.15 0.01 265);',
+		);
+		expect(themeCss).toContain(
+			'--colors-foreground-error: oklch(0.98 0.003 264);',
+		);
+	});
 });

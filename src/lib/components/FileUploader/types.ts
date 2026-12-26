@@ -83,7 +83,10 @@ export type FileUploaderCallbacks = {
 	getErrorMessage?: (fileId: FileId, error: Error) => string;
 };
 
-type BaseFileUploaderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
+type BaseFileUploaderProps = Omit<
+	HTMLAttributes<HTMLDivElement>,
+	'children' | 'placeholder'
+> &
 	FileUploaderCallbacks & {
 		ref?: HTMLDivElement | null;
 		inputRef?: HTMLInputElement | null;
@@ -120,5 +123,4 @@ export type MultipleFileUploaderProps = BaseFileUploaderProps & {
 };
 
 export type FileUploaderProps =
-	| MultipleFileUploaderProps
-	| SingleFileUploaderProps;
+	MultipleFileUploaderProps | SingleFileUploaderProps;

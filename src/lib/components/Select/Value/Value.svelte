@@ -6,10 +6,6 @@ import ChipsValue from './ChipsValue.svelte';
 type ValueSnippetProps = Parameters<
   NonNullable<SelectPrimitive.ValueProps['children']>
 >[0];
-type MultipleSelection = Extract<
-  ValueSnippetProps['selection'],
-  { type: 'multiple' }
->;
 type ValueProps = SelectPrimitive.ValueProps & {
   /** Shows a button that clears all values in a multiple Select. */
   clearable?: boolean;
@@ -32,7 +28,11 @@ function handleClearPointerDown(event: PointerEvent) {
   event.stopPropagation();
 }
 
-function clearSelection(selection: MultipleSelection, event: MouseEvent) {
+function clearSelection(
+  selection: ValueSnippetProps['selection'],
+  event: MouseEvent,
+) {
+  if (selection.type !== 'multiple') return;
   event.preventDefault();
   event.stopPropagation();
   selection.setValue([]);

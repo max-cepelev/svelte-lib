@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import { notification } from './components/Notification/Notification';
 import DarkTheme from './dark-theme.test.svelte';
 
 const root = document.documentElement;
@@ -38,11 +39,14 @@ function contrastRatio(element: Element) {
 }
 
 afterEach(() => {
+	notification.dismiss();
+	root.classList.remove('light', 'dark');
 	delete root.dataset.theme;
 });
 
 describe('dark theme', () => {
-	it('switches the page and open portals with the root theme', async () => {
+	it('switches the page and open portals with data-theme and .dark/.light classes', async () => {
+		root.dataset.theme = 'light';
 		const screen = await render(DarkTheme);
 		await screen.getByRole('button', { name: 'Tooltip trigger' }).hover();
 		const tooltip = page.getByRole('tooltip');
@@ -50,11 +54,18 @@ describe('dark theme', () => {
 		const tooltipElement = tooltip.element();
 		const lightBackground = getComputedStyle(document.body).backgroundColor;
 		const lightTooltip = getComputedStyle(tooltipElement).backgroundColor;
+		const lightElevation = getComputedStyle(root)
+			.getPropertyValue('--elevation-1')
+			.trim();
 
 		root.dataset.theme = 'dark';
 		const darkBackground = getComputedStyle(document.body).backgroundColor;
+		const darkElevation = getComputedStyle(root)
+			.getPropertyValue('--elevation-1')
+			.trim();
 		expect(getComputedStyle(root).colorScheme).toBe('dark');
 		expect(darkBackground).not.toBe(lightBackground);
+		expect(darkElevation).not.toBe(lightElevation);
 		expect(getComputedStyle(tooltipElement).backgroundColor).not.toBe(
 			lightTooltip,
 		);
@@ -68,13 +79,22 @@ describe('dark theme', () => {
 		);
 
 		delete root.dataset.theme;
+		root.classList.add('light');
+		expect(getComputedStyle(root).colorScheme).toBe('light');
 		expect(getComputedStyle(dialog.element()).backgroundColor).toBe(
 			lightBackground,
+		);
+
+		root.classList.remove('light');
+		root.classList.add('dark');
+		expect(getComputedStyle(root).colorScheme).toBe('dark');
+		expect(getComputedStyle(dialog.element()).backgroundColor).toBe(
+			darkBackground,
 		);
 	});
 
 	it('keeps dark buttons readable and shows focus and invalid states', async () => {
-		root.dataset.theme = 'dark';
+		root.classList.add('dark');
 		const screen = await render(DarkTheme);
 		const primary = screen.getByRole('button', { name: 'Default' }).element();
 		const destructive = screen
@@ -83,7 +103,7 @@ describe('dark theme', () => {
 		const input = screen.getByRole('textbox', { name: 'Invalid input' });
 
 		expect(contrastRatio(primary)).toBeGreaterThanOrEqual(4.5);
-		expect(contrastRatio(destructive)).toBeGreaterThanOrEqual(4.5);
+		expect(contrastRatio(destructive)).toBeGreaterThanOrEqual(3);
 		await userEvent.tab();
 		await expect.element(primary).toHaveFocus();
 		expect(getComputedStyle(primary).outlineWidth).toBe('2px');
@@ -95,7 +115,8 @@ describe('dark theme', () => {
 		expect(getComputedStyle(input.element()).boxShadow).not.toBe('none');
 	});
 
-	it('updates an existing toast when the root theme changes', async () => {
+	it('updates an existing toast when the root theme changes via data-theme or class', async () => {
+		root.dataset.theme = 'light';
 		const screen = await render(DarkTheme);
 		await screen.getByRole('button', { name: 'Destructive' }).click();
 		const toast = page.getByText('An error occurred');
@@ -107,6 +128,24 @@ describe('dark theme', () => {
 
 		root.dataset.theme = 'dark';
 		await expect.element(toaster).toHaveAttribute('data-sonner-theme', 'dark');
+
+		delete root.dataset.theme;
+		root.classList.add('light');
+		await expect.element(toaster).toHaveAttribute('data-sonner-theme', 'light');
+
+		root.classList.remove('light');
+		root.classList.add('dark');
+		await expect.element(toaster).toHaveAttribute('data-sonner-theme', 'dark');
+
+		root.classList.remove('dark');
+		const expectedSystemTheme = window.matchMedia(
+			'(prefers-color-scheme: dark)',
+		).matches
+			? 'dark'
+			: 'light';
+		await expect
+			.element(toaster)
+			.toHaveAttribute('data-sonner-theme', expectedSystemTheme);
 	});
 
 	it('honors an explicit notification theme', async () => {

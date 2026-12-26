@@ -2,7 +2,7 @@
 import ToggleGroup from './ToggleGroup.svelte';
 import '../../theme.css';
 
-let value = $state('week');
+let value = $state<'day' | 'week' | 'month'>('week');
 let values = $state<number[]>([10]);
 </script>
 

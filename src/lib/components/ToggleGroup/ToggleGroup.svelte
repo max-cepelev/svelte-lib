@@ -30,7 +30,9 @@ const labelId = $props.id();
 const encodeValue = (optionValue: T) => `${typeof optionValue}:${optionValue}`;
 
 function getSingleValue() {
-  return value !== undefined && !Array.isArray(value) ? encodeValue(value) : '';
+  return value !== undefined && !Array.isArray(value)
+    ? encodeValue(value as T)
+    : '';
 }
 
 function getMultipleValue() {

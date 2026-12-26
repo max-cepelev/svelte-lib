@@ -38,7 +38,7 @@ const overflowOptions: ToggleGroupOption<string>[] = [
 <script lang="ts">
 let period = $state('week');
 let formats = $state<string[]>(['bold']);
-let alignment = $state('left');
+let alignment = $state<'left' | 'center' | 'right'>('left');
 let overflowValue = $state('year');
 </script>
 

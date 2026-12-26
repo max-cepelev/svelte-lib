@@ -1,5 +1,25 @@
 # @max-ts/svelte
 
+## 2.6.0
+
+### Minor Changes
+
+- Support light, dark and system themes and upgrade to TypeScript 7.1
+
+### Patch Changes
+
+- a3040a0: Upgrade Storybook to v11 and update dependencies
+
+## 2.5.0
+
+### Minor Changes
+
+- Support light, dark and system themes and upgrade to TypeScript 7.1
+
+### Patch Changes
+
+- a3040a0: Upgrade Storybook to v11 and update dependencies
+
 ## 2.4.5
 
 ### Patch Changes

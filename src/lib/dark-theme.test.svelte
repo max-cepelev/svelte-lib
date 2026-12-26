@@ -1,4 +1,6 @@
 <script lang="ts">
+import './theme.css';
+import './reset.css';
 import {
   Button,
   Dialog,
@@ -7,10 +9,9 @@ import {
   notification,
   Tooltip,
 } from './components';
-import './theme.css';
-import './reset.css';
+import type { ThemeMode } from './theme';
 
-let { notificationTheme }: { notificationTheme?: 'light' | 'dark' } = $props();
+let { notificationTheme }: { notificationTheme?: ThemeMode } = $props();
 </script>
 
 <Button>Default</Button>
