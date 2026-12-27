@@ -2,6 +2,7 @@
 import { defineMeta } from '@storybook/sveltekit';
 import { fn } from 'storybook/test';
 import { Button } from '../lib/components/Button';
+import { Heart } from '@lucide/svelte';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 const { Story } = defineMeta({
@@ -22,3 +23,7 @@ const { Story } = defineMeta({
 <Story name="Large" args={{ size: 'large' }}>Large</Story>
 
 <Story name="Small" args={{ size: 'small' }}>Small</Story>
+
+<Story name="With Icon" args={{ size: 'medium' }}
+  ><Heart size={16} />With icon</Story
+>

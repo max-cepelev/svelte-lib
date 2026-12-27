@@ -63,6 +63,7 @@ const classNames = $derived([
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    column-gap: var(--spacing-1);
     white-space: nowrap;
     border-radius: var(--radius-medium);
     border-width: 0;

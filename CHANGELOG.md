@@ -1,5 +1,11 @@
 # @max-ts/svelte
 
+## 2.6.1
+
+### Patch Changes
+
+- Add spacing between Button icons and text
+
 ## 2.6.0
 
 ### Minor Changes
